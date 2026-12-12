@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      <nav class="site-nav">
+        <a href="{{ '/' | relative_url }}">글</a>
+        <a href="{{ '/tags/' | relative_url }}">태그</a>
+        <a href="{{ '/about/' | relative_url }}">소개</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© {{ site.time | date: '%Y' }} {{ site.title }}</span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </div>
+  </footer>
+</body>
+</html>

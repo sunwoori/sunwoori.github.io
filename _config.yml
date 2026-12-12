@@ -1,0 +1,30 @@
+title: sunwoori
+description: 개발 이야기와 AI 소식을 적어 두는 개인 블로그
+lang: ko
+timezone: Asia/Seoul
+url: https://sunwoori.github.io
+baseurl: ""
+
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<section class="intro">
+  <p>{{ site.description }}</p>
+</section>
+
+{%- if site.posts.size == 0 %}
+<p class="empty">아직 올린 글이 없습니다.</p>
+{%- else %}
+{%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+{%- for year in years %}
+<section class="year">
+  <h2 class="year-label">{{ year.name }}</h2>
+  <ul class="post-list">
+    {%- for post in year.items %}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+        <span class="t">{{ post.title }}</span>
+        {%- if post.description %}<span class="d">{{ post.description }}</span>{% endif %}
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endfor %}
+{%- endif %}
