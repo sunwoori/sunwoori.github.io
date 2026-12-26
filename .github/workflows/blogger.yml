@@ -1,0 +1,43 @@
+name: Blogger
+
+# main의 _blogger 폴더에 글이 추가되거나 바뀌면 Blogger에 올린다. _posts의 글과는 관계없다.
+# GitHub Pages 배포와는 따로 돌기 때문에, 여기서 실패해도 GitHub 블로그에는 영향이 없다.
+# Run workflow로 직접 실행하면 글은 건드리지 않고 연결만 확인한다.
+on:
+  push:
+    branches: [main]
+    paths: ["_blogger/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blogger
+  cancel-in-progress: false
+
+jobs:
+  blogger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sudo gem install --no-document kramdown:2.6.1 kramdown-parser-gfm:1.1.0 rouge:5.1.0
+      - name: Blogger
+        env:
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            ruby .github/blogger/publish.rb push "$BEFORE" "$AFTER"
+          else
+            ruby .github/blogger/publish.rb check
+          fi
