@@ -5,7 +5,7 @@
 #
 #   ruby publish.rb render FILE          변환 결과만 출력한다 (네트워크 사용 안 함)
 #   ruby publish.rb check                인증과 블로그 연결만 확인한다 (글은 건드리지 않음)
-#   ruby publish.rb push BEFORE AFTER    두 커밋 사이에 추가되거나 바뀐 글을 올린다
+#   ruby publish.rb push BEFORE AFTER    두 커밋 사이에 추가되거나 바뀐 글을 올린다. 없으면 check와 같다
 
 require "json"
 require "net/http"
@@ -254,6 +254,11 @@ def changed_posts(before, after)
   out.force_encoding("UTF-8").lines(chomp: true).grep(/\.md\z/)
 end
 
+def check
+  blog = Blogger.new.blog
+  report "연결됨: #{blog['name']} #{blog['url']}"
+end
+
 def main(args)
   mode, *rest = args
   case mode
@@ -262,11 +267,10 @@ def main(args)
     warn "제목: #{post.title}\n라벨: #{post.labels.join(', ')}\n초안: #{post.draft}"
     puts post.html
   when "check"
-    blog = Blogger.new.blog
-    report "연결됨: #{blog['name']} #{blog['url']}"
+    check
   when "push"
     posts = changed_posts(*rest).map { |p| Post.load(File.join(ROOT, p)) }
-    return puts("Blogger에 올릴 글이 없습니다.") if posts.empty?
+    return check if posts.empty?
 
     blogger = Blogger.new
     posts.each do |post|

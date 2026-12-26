@@ -2,11 +2,11 @@ name: Blogger
 
 # main의 _blogger 폴더에 글이 추가되거나 바뀌면 Blogger에 올린다. _posts의 글과는 관계없다.
 # GitHub Pages 배포와는 따로 돌기 때문에, 여기서 실패해도 GitHub 블로그에는 영향이 없다.
-# Run workflow로 직접 실행하면 글은 건드리지 않고 연결만 확인한다.
+# 이 설정이 바뀌거나 Run workflow로 직접 실행하면, 글은 건드리지 않고 연결만 확인한다.
 on:
   push:
     branches: [main]
-    paths: ["_blogger/**"]
+    paths: ["_blogger/**", ".github/blogger/*.rb", ".github/workflows/blogger.yml"]
   workflow_dispatch:
 
 permissions:
