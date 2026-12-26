@@ -24,6 +24,11 @@ defaults:
       type: posts
     values:
       layout: post
+  # 구글 서치 콘솔 소유권 확인 파일. 지우면 확인이 풀린다.
+  - scope:
+      path: google109e10f12db03225.html
+    values:
+      sitemap: false
 
 exclude:
   - README.md
