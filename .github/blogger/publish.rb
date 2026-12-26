@@ -192,12 +192,13 @@ class Blogger
   def token
     @token ||= begin
       keys = %w[BLOGGER_CLIENT_ID BLOGGER_CLIENT_SECRET BLOGGER_REFRESH_TOKEN]
+      missing = keys.select { |k| ENV[k].to_s.strip.empty? }
+      abort "저장소 Actions secrets에 없는 값: #{missing.join(', ')}. README의 4단계를 확인해 주세요." if missing.any?
       id, secret, refresh = keys.map { |k| ENV[k].to_s.strip }
       res = Net::HTTP.post_form(URI(TOKEN), client_id: id, client_secret: secret,
                                             refresh_token: refresh, grant_type: "refresh_token")
       data = JSON.parse(res.body)
-      data["access_token"] or abort "구글 인증 실패: #{data['error']}. " \
-                                    "invalid_grant면 README의 3~4단계로 토큰을 다시 받아 주세요."
+      data["access_token"] or abort "구글 인증 실패: #{data['error']}. README의 '실패했을 때'를 확인해 주세요."
     end
   end
 
